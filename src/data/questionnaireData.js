@@ -54,10 +54,10 @@ export default [
         options: [
           {
             id: "rod-pocket",
-            title: "Curtains",
+            title: "Curtain",
             image: {
               src: FullLengthImage,
-              alt: "Full Length Curtain",
+              alt: "Curtain",
             },
             description: "",
           },
@@ -92,10 +92,10 @@ export default [
       },
     ],
     nextPageId: ({ answers }) =>
-      answers.treatment === "cafe-length" ? "cafe-style" 
-      : answers.treatment === "roman-shade" ? "roman-style"
-      : answers.treatment === "valance-cornice" ? "valance-cornice-width"
-      : "style",
+      answers.treatment === "cafe-length" ? "cafe-style"
+        : answers.treatment === "roman-shade" ? "roman-style"
+          : answers.treatment === "valance-cornice" ? "valance-cornice-width"
+            : "style",
   },
   {
     id: "style",
@@ -229,8 +229,8 @@ export default [
     helperText: "Note: Calculations will differ between styles.",
     nextPageId: ({ answers }) =>
       answers["cafe-style"] === "rod-pocket-header" ||
-      answers["cafe-style"] === "double-rod-pocket-header" ||
-      answers["cafe-style"] === "ring-top"
+        answers["cafe-style"] === "double-rod-pocket-header" ||
+        answers["cafe-style"] === "ring-top"
         ? "cafe-rod-pocket-width"
         : "cafe-clips",
     previousPageId: "treatment",
@@ -492,9 +492,9 @@ export default [
               { label: '75' },
               { label: '100' }
             ],
-            unit: "Inch",
-            placeholder: "Inches"
-          }
+            placeholder: "Width"
+          },
+          unit: "Inches",
         },
       },
     ],
@@ -504,9 +504,9 @@ export default [
       answers.style === "rod-pocket"
         ? "rod-top-to-floor"
         : answers.style === "grommet"
-        ? "rod-top-to-floor"
-        : "rod-bottom-to-floor",
-    previousPageId: "tailoring",    
+          ? "rod-top-to-floor"
+          : "rod-bottom-to-floor",
+    previousPageId: "tailoring",
   },
   {
     id: "cafe-rod-pocket-width",
@@ -520,7 +520,7 @@ export default [
           alt: "Rod Measurement",
         },
         validation: (value) => !isNil(value),
-        questionType: "two-select", 
+        questionType: "two-select",
         options: {
           secondary: {
             label: "INCHES",
@@ -530,9 +530,9 @@ export default [
               { label: '75' },
               { label: '100' }
             ],
-            unit: "Inch",
-            placeholder: "Inches"
-          }
+            placeholder: "Width"
+          },
+          unit: "Inches",
         },
       },
     ],
@@ -540,13 +540,13 @@ export default [
       answers["cafe-style"] === "rod-pocket-header"
         ? "rod-placement-single"
         : answers["cafe-style"] === "double-rod-pocket-header"
-        ? "rod-placement-double"
-        : answers["cafe-style"] === "ring-top"
-        ? "rod-placement-no-clips-ring-top"
-        : answers["cafe-clips"] === "clips-yes"
-        ? "rod-placement-clips"
-        : answers["cafe-style"] === "pinch-pleat" ||
-          answers["cafe-style"] === "tailored-pleat" ? "rod-placement-no-clips-bottom" : "rod-placement-no-clips",
+          ? "rod-placement-double"
+          : answers["cafe-style"] === "ring-top"
+            ? "rod-placement-no-clips-ring-top"
+            : answers["cafe-clips"] === "clips-yes"
+              ? "rod-placement-clips"
+              : answers["cafe-style"] === "pinch-pleat" ||
+                answers["cafe-style"] === "tailored-pleat" ? "rod-placement-no-clips-bottom" : "rod-placement-no-clips",
     previousPageId: "cafe-style",
   },
   {
@@ -561,7 +561,7 @@ export default [
           alt: "Rod Measurement",
         },
         validation: (value) => !isNil(value),
-        questionType: "two-select", 
+        questionType: "two-select",
         options: {
           secondary: {
             label: "INCHES",
@@ -571,9 +571,9 @@ export default [
               { label: '75' },
               { label: '100' }
             ],
-            unit: "Inch",
-            placeholder: "Inches"
-          }
+            placeholder: "Width"
+          },
+          unit: "Inches",
         },
       },
     ],
@@ -581,8 +581,8 @@ export default [
       answers["cafe-clips"] === "clips-yes"
         ? "rod-placement-clips"
         : answers["cafe-style"] === "pinch-pleat" ||
-          answers["cafe-style"] === "tailored-pleat"? "rod-placement-no-clips-bottom"
-        : "rod-placement-no-clips",
+          answers["cafe-style"] === "tailored-pleat" ? "rod-placement-no-clips-bottom"
+          : "rod-placement-no-clips",
     previousPageId: "cafe-clips",
   },
   {
@@ -669,9 +669,9 @@ export default [
         questionType: "multi-two-select",
         options: {
           fields: [
-            { key: "top", label: "Top Width" },
-            { key: "middle", label: "Middle Width" },
-            { key: "bottom", label: "Bottom Width" },
+            { key: "top", label: "Top Width (IN)" },
+            { key: "middle", label: "Middle Width (IN)" },
+            { key: "bottom", label: "Bottom Width (IN)" },
           ],
           primary: {
             label: "INCHES",
@@ -693,8 +693,7 @@ export default [
               { label: "7/8" },
             ],
             placeholder: "Fraction",
-          },
-          unit: 'Inches'
+          }
         },
       },
     ],
@@ -718,9 +717,9 @@ export default [
         questionType: "multi-two-select",
         options: {
           fields: [
-            { key: "top", label: "Top Width" },
-            { key: "middle", label: "Middle Width" },
-            { key: "bottom", label: "Bottom Width" },
+            { key: "top", label: "Top Width (IN)" },
+            { key: "middle", label: "Middle Width (IN)" },
+            { key: "bottom", label: "Bottom Width (IN)" },
           ],
           primary: {
             label: "INCHES",
@@ -743,7 +742,6 @@ export default [
             ],
             placeholder: "Fraction",
           },
-          unit: 'Inches'
         },
       },
     ],
@@ -917,9 +915,9 @@ export default [
         questionType: "multi-two-select",
         options: {
           fields: [
-            { key: "top", label: "Top Length" },
-            { key: "middle", label: "Middle Length" },
-            { key: "bottom", label: "Bottom Length" },
+            { key: "top", label: "Top Length (IN)" },
+            { key: "middle", label: "Middle Length (IN)" },
+            { key: "bottom", label: "Bottom Length (IN)" },
           ],
           primary: {
             label: "INCHES",
@@ -937,8 +935,7 @@ export default [
               { label: '3/4' }
             ],
             placeholder: "Fraction"
-          },
-          unit: 'Inches'
+          }
         },
       },
     ],
@@ -982,8 +979,7 @@ export default [
               { label: '3/4' }
             ],
             placeholder: "Fraction"
-          },
-          unit: 'Inches'
+          }
         },
       },
     ],
@@ -1021,7 +1017,8 @@ export default [
               { label: '4"', value: 4 },
             ],
             placeholder: "Inches"
-          }
+          },
+          unit: "Inches"
         },
       },
     ],
@@ -1069,9 +1066,10 @@ export default [
               { label: '2 3/8"', value: 2.375 },
             ],
             placeholder: "Inches"
-          }
+          },
+          unit: "Inches"
         },
-         
+
       },
     ],
     helperText:

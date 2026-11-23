@@ -122,6 +122,11 @@ const Component = props => {
 					/>
 
 				))}
+				{measurementText && !isProductPage ? (
+					<div class="measurement-text">
+						{measurementText}
+					</div>
+				) : '' }
 				<div className={ACTIONS_WRAPPER_CLASSNAME}>
 					{showNextButton && (
 						<button
@@ -132,11 +137,6 @@ const Component = props => {
 						</button>
 					)}
 				</div>
-				{measurementText && !isProductPage ? (
-					<div class="measurement-text">
-						{measurementText}
-					</div>
-				) : '' }
 			</form>
 		</div>
 	)
