@@ -164,9 +164,11 @@ const Component = props => {
             <PAGE_HEADING_ELEMENT className={PAGE_HEADING_CLASSNAME}>
                 Your Perfect Roman Shade
             </PAGE_HEADING_ELEMENT>
-            <div className='footer-text'>
-              Note: When ordering an inside mount, enter your exact window width. We’ll automatically subtract 1/2" to allow for proper clearance.
-            </div>
+            {isInside && (
+                <div className='footer-text'>
+                Note: When ordering an inside mount, enter your exact window width. We’ll automatically subtract 1/2" to allow for proper clearance.
+                </div>
+            )}
             <div className={RESULT_OPTIONS_WRAPPER_CLASSNAME}>
                 {options.map(option => (
                     <div key={option.key} className={option.className}>

@@ -175,7 +175,7 @@ const Component = props => {
 
     return {
       inches: first.includes('/') ? first : Number(first) || '',
-      fraction: parts[1] || '',
+      fraction: parts[1] ?? '',
     }
   }
   const [twoSelectValue, setTwoSelectValue] = useState(
@@ -193,20 +193,18 @@ const Component = props => {
     const buildFinalValue = (nextInches, nextFraction) => {
       if (!nextInches) return
 
-      const finalValue = nextFraction && nextFraction != 0
-        ? `${nextInches} ${nextFraction}`
-        : `${nextInches}`
+      const finalValue = nextFraction === '' || nextFraction == null
+        ? `${nextInches}`
+        : `${nextInches} ${nextFraction}`
 
       onValueChange(finalValue)
     }
 
     const handlePrimaryChange = (e) => {
       const nextInches = e.target.value
-      setTwoSelectValue((prev) => ({
-        ...prev,
-        inches: nextInches,
-      }))
-      buildFinalValue(nextInches, fraction)
+      const nextFraction = primary && Number(nextInches) >= primary.max ? '0' : fraction
+      setTwoSelectValue((prev) => ({ ...prev, inches: nextInches, fraction: nextFraction }))
+      buildFinalValue(nextInches, nextFraction)
     }
 
     const handleSecondaryChange = (e) => {
@@ -267,7 +265,7 @@ const Component = props => {
                   </option>
                 )}
                 {secondary.options.map((opt) => (
-                  <option key={opt.label} value={opt.value ? opt.value : opt.label}>
+                  <option key={opt.label} value={opt.value ? opt.value : opt.label} disabled={primary && Number(inches) >= primary.max && opt.label !== '0'}>
                   {opt.label} {secondary.unit ? opt.label == '1' || opt.value == 1 ? secondary.unit : secondary.unit + 'es' : ''}
                   </option>
                 ))}
@@ -290,8 +288,10 @@ const Component = props => {
   }
 
   const formatTwoSelect = ({ inches, fraction }) => {
-    if (!inches) return ''
-    return fraction && fraction != 0 ? `${inches} ${fraction}` : `${inches}`
+  if (inches === '' || inches == null) return ''
+  return fraction === '' || fraction == null
+      ? `${inches}`
+      : `${inches} ${fraction}`
   }
 
   const parseMultiValue = (raw, fields = []) =>
@@ -317,6 +317,9 @@ const Component = props => {
       const next = {
         ...multiTwoSelectValue,
         [key]: { ...multiTwoSelectValue[key], [part]: e.target.value },
+      }
+      if (primary && part === 'inches' && Number(e.target.value) >= primary.max) {
+        next[key].fraction = '0'
       }
       setMultiTwoSelectValue(next)
 
@@ -390,6 +393,7 @@ const Component = props => {
                         <option
                           key={opt.label}
                           value={opt.value ? opt.value : opt.label}
+                          disabled={primary && Number(inches) >= primary.max && opt.label !== '0'}
                         >
                           {opt.label}{' '}
                           {secondary.unit

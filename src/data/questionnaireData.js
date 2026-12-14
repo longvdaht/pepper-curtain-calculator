@@ -54,10 +54,10 @@ export default [
         options: [
           {
             id: "rod-pocket",
-            title: "Full length Drapery",
+            title: "Curtain",
             image: {
               src: FullLengthImage,
-              alt: "Full length Drapery",
+              alt: "Curtain",
             },
             description: "",
           },
@@ -492,9 +492,9 @@ export default [
               { label: '75' },
               { label: '100' }
             ],
-            unit: "Inch",
-            placeholder: "Inches"
-          }
+            placeholder: "Width"
+          }, 
+          unit: "Inches",
         },
       },
     ],
@@ -530,9 +530,9 @@ export default [
               { label: '75' },
               { label: '100' }
             ],
-            unit: "Inch",
-            placeholder: "Inches"
-          }
+            placeholder: "Width"
+          },
+          unit: "Inches",
         },
       },
     ],
@@ -571,9 +571,9 @@ export default [
               { label: '75' },
               { label: '100' }
             ],
-            unit: "Inch",
-            placeholder: "Inches"
-          }
+            placeholder: "Width"
+          },
+          unit: "Inches",
         },
       },
     ],
@@ -669,9 +669,9 @@ export default [
         questionType: "multi-two-select",
         options: {
           fields: [
-            { key: "top", label: "Top Width" },
-            { key: "middle", label: "Middle Width" },
-            { key: "bottom", label: "Bottom Width" },
+            { key: "top", label: "Top Width (IN)" },
+            { key: "middle", label: "Middle Width (IN)" },
+            { key: "bottom", label: "Bottom Width (IN)" },
           ],
           primary: {
             label: "INCHES",
@@ -693,13 +693,12 @@ export default [
               { label: "7/8" },
             ],
             placeholder: "Fraction",
-          },
-          "unit": "Inches"
+          }
         },
       },
     ],
     helperText:
-      "Measure the width of your window at 3 points inside the window casing—top, middle, bottom. Round up to the nearest 1/8”.",
+      "Measure the width of your window at 3 points inside the window casing. Round up to the nearest 1/8”.",
     nextPageId: "roman-shade-length-inside",
     previousPageId: "roman-mount-type",
   },
@@ -718,9 +717,9 @@ export default [
         questionType: "multi-two-select",
         options: {
           fields: [
-            { key: "top", label: "Top Width" },
-            { key: "middle", label: "Middle Width" },
-            { key: "bottom", label: "Bottom Width" },
+            { key: "top", label: "Top Width (IN)" },
+            { key: "middle", label: "Middle Width (IN)" },
+            { key: "bottom", label: "Bottom Width (IN)" },
           ],
           primary: {
             label: "INCHES",
@@ -742,13 +741,12 @@ export default [
               { label: "7/8" },
             ],
             placeholder: "Fraction",
-          },
-          "unit": "Inches"
+          }
         },
       },
     ],
     helperText:
-      "Measure the width of your window at 3 points including the molding—top, middle, bottom. Round up to the nearest 1/8”.",
+      "Measure the width of your window at 3 points including the molding. Round up to the nearest 1/8”.",
     nextPageId: "roman-shade-length-outside",
     previousPageId: "roman-mount-type",
   },
@@ -913,18 +911,18 @@ export default [
           src: RomanShadeLengthInside,
           alt: "Roman shade length inside",
         },
-        validation: (value) => !isNil(value) && ["top", "middle", "bottom"].every((key) => !isNil(value[key]) && value[key] !== ""),
+        validation: (value) => !isNil(value) && ["left", "middle", "right"].every((key) => !isNil(value[key]) && value[key] !== ""),
         questionType: "multi-two-select",
         options: {
           fields: [
-            { key: "left", label: "Left Length" },
-            { key: "middle", label: "Middle Length" },
-            { key: "right", label: "Right Length" },
+            { key: "left", label: "Left Length (IN)" },
+            { key: "middle", label: "Middle Length (IN)" },
+            { key: "right", label: "Right Length (IN)" },
           ],
           primary: {
             label: "INCHES",
             min: 18,
-            max: 96,
+            max: 108,
             step: 1,
             placeholder: "Inches",
           },
@@ -938,12 +936,11 @@ export default [
             ],
             placeholder: "Fraction"
           },
-          "unit": "Inches"
         },
       },
     ],
     helperText:
-      "Measure the height of the window at 3 points inside window casing—left, center, right. Round up to the nearest 1/4”.",
+      "Measure the height of the window at 3 points inside window casing. Round up to the nearest 1/4”.",
     nextPageId: "roman-results",
     previousPageId: "roman-shade-width-inside",
   },
@@ -958,18 +955,18 @@ export default [
           src: RomanShadeLengthOutside,
           alt: "Roman shade length outside",
         },
-        validation: (value) => !isNil(value) && ["top", "middle", "bottom"].every((key) => !isNil(value[key]) && value[key] !== ""),
+        validation: (value) => !isNil(value) && ["left", "middle", "right"].every((key) => !isNil(value[key]) && value[key] !== ""),
         questionType: "multi-two-select",
         options: {
           fields: [
-            { key: "left", label: "Left Length" },
-            { key: "middle", label: "Middle Length" },
-            { key: "right", label: "Right Length" },
+            { key: "left", label: "Left Length (IN)" },
+            { key: "middle", label: "Middle Length (IN)" },
+            { key: "right", label: "Right Length (IN)" },
           ],
           primary: {
             label: "INCHES",
             min: 18,
-            max: 96,
+            max: 108,
             step: 1,
             placeholder: "Inches",
           },
@@ -982,13 +979,12 @@ export default [
               { label: '3/4' }
             ],
             placeholder: "Fraction"
-          },
-          "unit": "Inches"
+          }
         },
       },
     ],
     helperText:
-      "Measure the height of the window at 3 points including the molding—left, center, right. Round up to the nearest 1/4”.",
+      "Measure the height of the window at 3 points including the molding. Round up to the nearest 1/4”.",
     measurementText: "(When mounting directly to the molding, measure from the top of the molding’s flat surface to the bottom of the sill; add 2” for additional light control)",
     nextPageId: "roman-shade-headrail-depth",
     previousPageId: "roman-shade-width-outside",
